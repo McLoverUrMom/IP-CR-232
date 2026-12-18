@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 310">
+<defs>
+  <linearGradient id="glass" x2="1" y2=".4">
+    <stop stop-color="#95bbff"/><stop offset=".1" stop-color="#fff"/><stop offset=".32" stop-color="#deeaff"/><stop offset=".65" stop-color="#81a9fb"/><stop offset=".88" stop-color="#d7eaff"/><stop offset="1" stop-color="#7599ef"/>
+  </linearGradient>
+  <linearGradient id="blue" x2=".32" y2="1">
+    <stop stop-color="#91beff"/><stop offset=".47" stop-color="#568afa"/><stop offset="1" stop-color="#184bcc"/>
+  </linearGradient>
+  <linearGradient id="metal">
+    <stop stop-color="#153380"/><stop offset=".22" stop-color="#6897fc"/><stop offset=".4" stop-color="#3667ce"/><stop offset=".84" stop-color="#112e83"/><stop offset="1" stop-color="#426adb"/>
+  </linearGradient>
+  <filter id="blur" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<circle cx="191" cy="151" r="142" fill="none" stroke="#acc8ff" stroke-dasharray="2 6"/>
+<ellipse cx="190" cy="275" rx="110" ry="7" fill="#365cc1" opacity=".28" filter="url(#blur)"/>
+<g transform="rotate(10 188 148)">
+  <rect x="163" y="61" width="50" height="36" rx="5" fill="url(#metal)"/>
+  <rect x="146" y="27" width="84" height="48" rx="8" fill="url(#glass)" stroke="#94b3fa"/>
+  <rect x="152" y="32" width="72" height="37" rx="4" fill="none" stroke="#fff"/>
+  <rect x="107" y="91" width="162" height="171" rx="26" fill="url(#glass)" stroke="#82a9f9"/>
+  <rect x="114" y="97" width="148" height="158" rx="21" stroke="#fff" stroke-width="3" fill="none"/>
+  <path d="M122 135q23 5 65-5t67-4v102q0 17-17 17h-98q-17 0-17-17z" fill="url(#blue)"/>
+  <rect x="146" y="143" width="84" height="76" rx="5" fill="#f3f8ff"/>
+  <path d="M175 181l9 9 18-19" fill="none" stroke="#255ddd" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M65 95V65q0-10 10-10h30m165 0h30q10 0 10 10v30m0 110v30q0 10-10 10h-30m-165 0H75q-10 0-10-10v-30" fill="none" stroke="#376fec" stroke-width="4" stroke-linecap="round"/>
+<path d="M45 150h285" stroke="#3d83ff" stroke-width="9" filter="url(#blur)"/>
+<path d="M45 150h285" stroke="#fff" stroke-width="2"/>
+<path d="M339 94q1 13 14 14-13 1-14 14-1-13-14-14 13-1 14-14M40 165q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10" fill="#6292ff"/>
+</svg>

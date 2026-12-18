@@ -1,0 +1,73 @@
+@use './tokens' as t;
+
+.batches {
+  .batch-filter, .batch-row, .batch-card {
+    display: grid;
+    align-items: center;
+    gap: clamp(12px, 2cqi, 24px);
+    border-radius: t.$radius;
+    border: 1px solid t.$line;
+    padding: clamp(16px, 2.5cqi, 24px);
+    background: t.$surface;
+    > * { min-width: 0; }
+  }
+  .batch-filter {
+    grid-template-columns: 1fr 1.4fr auto auto;
+    align-items: end;
+    margin-bottom: 32px;
+    a, button { justify-content: center; min-height: 46px; }
+  }
+  .batch-list { display: grid; gap: 14px; margin-top: 18px; }
+  .batch-row {
+    grid-template-columns: minmax(0, 1.3fr) 175px minmax(230px, 1fr);
+    color: t.$ink;
+    font-size: 16px;
+    &:hover { border-color: #92b5ff; box-shadow: 0 8px 18px #1732650b; }
+    h3 { color: t.$blue; margin-bottom: 5px; }
+    small { display: block; font-weight: 500; }
+  }
+  .batch-card {
+    margin-top: 22px;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 44px;
+    align-items: start;
+    > div > a { font-size: 20px; color: t.$blue; }
+    dl { display: grid; grid-template-columns: 1fr auto; gap: 12px; margin-bottom: 0; border: none; }
+    dd { margin: 0; }
+    .usage { padding: 24px; background: #f0f5ff; border-radius: 15px; font-size: 16px; }
+  }
+  .usage {
+    color: t.$muted;
+    font-size: 14px;
+    font-weight: 500;
+    strong { color: t.$ink; }
+    .controls:last-child strong { color: t.$blue; font-size: 18px; }
+    progress {
+      display: block;
+      width: 100%;
+      height: 10px;
+      margin: 10px 0;
+      appearance: none;
+      overflow: hidden;
+      background: #dce6f7;
+      border: none;
+      border-radius: 10px;
+      &::-webkit-progress-bar { background: #dce6f7; }
+      &::-webkit-progress-value { background: t.$blue; }
+      &::-moz-progress-bar { background: t.$blue; }
+    }
+  }
+}
+@container catalog (max-width: 740px) {
+  .batches {
+    .batch-filter { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .batch-row, .batch-card { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .batch-card .usage { padding: 16px; font-size: 14px; }
+  }
+}
+@container catalog (max-width: 520px) {
+  .batches {
+    .batch-filter label { grid-column: 1 / -1; }
+    .batch-card dl { font-size: 14px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  }
+}

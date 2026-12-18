@@ -1,0 +1,68 @@
+@use './tokens' as t;
+
+.user-admin {
+  .user-filters, .user-table {
+    border: 1px solid t.$line;
+    border-radius: t.$radius;
+    background: t.$surface;
+    margin: 18px 0;
+    font-size: 14px;
+  }
+  .user-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto auto;
+    gap: 16px;
+    padding: 20px;
+    align-items: end;
+    a { min-height: 44px; color: t.$blue; justify-content: center; }
+  }
+  .ui-notice { margin-bottom: 20px; }
+  .user-table {
+    width: 100%;
+    text-align: left;
+    table-layout: fixed;
+    border-spacing: 0;
+    overflow: hidden;
+    th, td { padding: 16px 12px; overflow-wrap: anywhere; font-weight: 550; }
+    th:first-child { padding-left: 18px; }
+    thead th {
+      background: t.$canvas;
+      font-size: 13px;
+      font-weight: 700;
+      color: t.$muted;
+      padding-block: 12px;
+      &:nth-child(2) { width: 158px; }
+      &:nth-child(3) { width: 164px; }
+      &:last-child { width: 180px; }
+    }
+    tbody :is(td, th) { border-top: 1px solid t.$line; }
+    small { display: block; margin-top: 4px; color: t.$muted; font-size: 13px; }
+    .badge { width: fit-content; margin: 0; }
+    button { width: 100%; padding: 10px; font-size: 14px; }
+  }
+  @media (max-width: 880px) {
+    .user-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .user-table {
+      display: block;
+      border: none;
+      background: none;
+      overflow: visible;
+      thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+      tbody { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+      tbody :is(th, td) { padding: 0; border: none; }
+      .user-row {
+        display: grid;
+        align-items: center;
+        grid-template-columns: minmax(0, 1fr) minmax(155px, auto);
+        gap: 14px;
+        background: t.$surface;
+        border-radius: t.$radius;
+        padding: 18px;
+        border: 1px solid t.$line;
+      }
+    }
+  }
+  @media (max-width: 550px) {
+    .user-table .user-row, .user-filters { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  }
+}

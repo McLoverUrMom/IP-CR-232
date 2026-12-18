@@ -1,0 +1,78 @@
+@use './tokens' as t;
+
+.history {
+  ol { display: grid; gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
+  .paging { align-items: center; flex-wrap: wrap; }
+}
+.history-filters, .history-row {
+  padding: clamp(16px, 2.5cqi, 24px);
+  border-radius: t.$radius;
+  background: t.$surface;
+  border: 1px solid t.$line;
+}
+.history-filters, .registry-filter {
+  display: grid;
+  align-items: end;
+  gap: 14px;
+  margin: 24px 0;
+  grid-template-columns: 1fr 1.15fr 1.25fr auto auto;
+  a, button { min-height: 46px; justify-content: center; }
+  a { color: t.$blue; }
+  label { min-width: 0; }
+}
+.history-row {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  align-items: center;
+  gap: clamp(14px, 2.5cqi, 24px);
+  font-size: 14px;
+  time { font-variant-numeric: tabular-nums; color: t.$muted; font-size: 13px; }
+  [data-status="REVOKED"] { color: t.$danger; }
+  [data-status="ACTIVE"] { color: #076548; }
+  > div { display: grid; gap: 4px; min-width: 0; }
+  a { color: t.$blue; }
+  .event-label {
+    margin: 5px 0;
+    font-weight: 750;
+    padding: 5px 11px;
+    width: fit-content;
+    color: var(--verdict-ink);
+    background: var(--verdict-bg);
+    border-radius: 9px;
+  }
+  .risk-reason { color: t.$ink; }
+}
+.registry-filter { grid-template-columns: minmax(0, 480px) auto auto; justify-content: start; }
+.codes .code-row {
+  .code-actions { display: grid; justify-items: end; gap: 8px; }
+  .code-actions button { padding: 8px 16px; font-size: 14px; }
+  .revoke-form, .revocation-info {
+    margin: 0;
+    padding-top: 18px;
+    border-top: 1px solid #e4e9f3;
+    grid-column: 1 / -1;
+    p { font-size: 14px; white-space: pre-wrap; }
+  }
+  .revoke-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    .confirm { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .confirm input { width: 18px; height: 18px; flex: none; accent-color: #a72036; }
+    .actions { margin: 6px 0 0; }
+    button:first-child { background: #aa2339; }
+  }
+  .revocation-info strong { font-size: 14px; color: #92233a; }
+  .revocation-info p { margin-top: 6px; }
+}
+@container catalog (max-width: 830px) {
+  .history-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .history-filters label:nth-child(3) { grid-column: 1 / -1; }
+}
+@container catalog (max-width: 700px) {
+  .history-row { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .registry-filter { grid-template-columns: repeat(2, minmax(0, 1fr)); label { grid-column: 1 / -1; } }
+  .codes .code-row .code-actions { display: flex; align-items: center; justify-content: space-between; }
+}
+@container catalog (max-width: 465px) {
+  .history-filters label { grid-column: 1 / -1; }
+}

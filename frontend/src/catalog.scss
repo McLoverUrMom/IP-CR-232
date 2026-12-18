@@ -1,0 +1,123 @@
+@use './tokens' as t;
+
+.catalog {
+  container: catalog / inline-size;
+  margin: 24px auto 44px;
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  > .ui-notice { margin-block: 16px; }
+  .ui-empty a.primary { color: t.$surface; }
+  .ui-empty p { margin: 0; }
+  .ui-empty h1 { font-size: 26px; color: t.$ink; }
+  h1 { font-size: clamp(27px, 4.4cqi, 36px); }
+  h2 { font-size: 23px; }
+  p { max-width: none; font-size: 16px; }
+  .controls { flex-wrap: wrap; }
+  .catalog-links { margin-bottom: 18px; a { color: t.$blue; } }
+  .product-search, .product-form, .product, .product-detail {
+    padding: clamp(16px, 3cqi, 26px);
+    border: 1px solid t.$line;
+    border-radius: t.$radius;
+    background: t.$surface;
+  }
+  label, .controls > *, .product-detail > *, .product-form > * { min-width: 0; }
+  .product-search {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(142px, .75fr) auto;
+    align-items: end;
+    button { justify-content: center; }
+    a { justify-content: center; padding: 12px; color: t.$blue; }
+    .search-text { grid-column: 1 / -1; }
+    .search-actions { display: flex; align-items: center; gap: 8px; }
+  }
+  .ean-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #eaf1ff;
+    color: #294679;
+    border-radius: 12px;
+    margin: 16px 0 32px;
+    padding: 14px 18px;
+    font-size: 14px;
+    svg { flex: none; }
+  }
+  .cards {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .product {
+    display: grid;
+    align-content: start;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px;
+    color: t.$ink;
+    small { font-weight: 650; color: t.$muted; }
+    > div { border-top: 1px solid t.$line; padding-top: 12px; }
+    &:hover { border-color: #94b3ef; box-shadow: 0 8px 24px #153d8510; }
+    img { width: 100%; height: clamp(155px, 20cqi, 215px); object-fit: contain; }
+    h3 { margin: 4px 0; }
+    span { font-weight: 500; color: #526584; }
+  }
+  .paging { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; margin-top: 22px; gap: 10px; }
+  .product-detail {
+    display: grid;
+    grid-template-columns: 40% minmax(0, 1fr);
+    gap: 5%;
+    margin-top: 20px;
+    img { width: 100%; max-height: 480px; object-fit: contain; align-self: center; }
+    h1 { margin-top: 14px; }
+    p { white-space: pre-wrap; }
+    dl { display: grid; grid-template-columns: 45% 1fr; gap: 12px; margin: 26px 0; font-size: 15px; }
+    dt { color: t.$muted; }
+    dd { margin: 0; font-weight: 700; }
+    .primary { width: fit-content; }
+  }
+  .product-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    .full, .photo-input { grid-column: 1 / -1; }
+    .measurement {
+      display: grid;
+      gap: 8px;
+      grid-template-columns: minmax(0, 1fr) 94px;
+      align-items: end;
+      small { grid-column: 1 / -1; font-size: 13px; }
+    }
+    .photo-input {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      background: t.$canvas;
+      img { width: 120px; height: 120px; object-fit: contain; }
+      input { font-size: 14px; background: t.$surface; }
+    }
+  }
+}
+@container catalog (max-width: 760px) {
+  .catalog {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .product-search { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .search-actions { justify-content: space-evenly; }
+    .product-detail { grid-template-columns: 100%; gap: 22px; img { max-height: 255px; } }
+  }
+}
+@container catalog (max-width: 530px) {
+  .catalog {
+    .cards, .product-form { grid-template-columns: minmax(0, 1fr); }
+    .product-search { gap: 12px; grid-template-columns: minmax(0, 1fr); }
+    .search-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .product-detail dl { font-size: 14px; }
+    .ean-note { align-items: flex-start; }
+    .product { grid-template-columns: 30% minmax(0, 1fr); align-items: center; gap: 12px; padding: 12px; }
+    .product img { height: 118px; }
+    .product > div { border: none; padding: 0; }
+    .product-search a { padding: 6px; }
+  }
+}

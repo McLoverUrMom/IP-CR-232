@@ -1,0 +1,63 @@
+services:
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-pas}
+      POSTGRES_USER: ${POSTGRES_USER:-pas}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks: [pas]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+  backend:
+    build: ./backend
+    volumes:
+      - product_photos:/srv/photos
+    command: ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-proxy-headers"]
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      RISK_MEDIUM_ACCOUNTS: ${RISK_MEDIUM_ACCOUNTS:-2}
+      RISK_MEDIUM_DAY_CHECKS: ${RISK_MEDIUM_DAY_CHECKS:-5}
+      RISK_HIGH_HOUR_CHECKS: ${RISK_HIGH_HOUR_CHECKS:-10}
+      RISK_HIGH_DAY_ACCOUNTS: ${RISK_HIGH_DAY_ACCOUNTS:-5}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-pas}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@database:5432/${POSTGRES_DB:-pas}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+    depends_on:
+      database:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks: [web, pas]
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+    ports:
+      - "127.0.0.1:5173:5173"
+    networks: [web]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5173/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+networks:
+  web:
+    driver: bridge
+  pas:
+    driver: bridge
+    internal: true
+
+volumes:
+  postgres_data:
+  product_photos:

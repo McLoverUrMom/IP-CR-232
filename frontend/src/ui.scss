@@ -1,0 +1,102 @@
+@use './tokens' as t;
+
+.ui-loader, .ui-empty, .ui-notice {
+  color: t.$muted;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.ui-loader, .ui-empty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 28px 16px;
+}
+.ui-empty {
+  text-align: center;
+  flex-direction: column;
+  padding-block: 40px;
+  background: t.$surface;
+  border: 1px solid t.$line;
+  border-radius: t.$radius;
+  margin-block: 16px;
+  svg { color: #597cb6; }
+  h3 { color: t.$ink; }
+  a { color: t.$blue; }
+}
+.ui-spinner {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ui-spinner { animation: pas-loading 800ms linear infinite; }
+}
+@keyframes pas-loading { to { transform: rotate(360deg); } }
+
+.ui-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 15px;
+  border-radius: 10px;
+  font-weight: 600;
+  svg { margin-top: 1px; flex: none; }
+  &.error { color: #93223b; background: #fff0f2; }
+  &.success { color: #096548; background: #e7f8ef; }
+  &.warning { color: #775009; background: #fff6df; }
+  &.info { color: #1e4995; background: #edf3ff; }
+}
+button.ui-button {
+  justify-content: center;
+  min-height: 42px;
+  &.danger {
+    background: t.$danger;
+    color: white;
+    &:hover:not(:disabled) { background: #881a31; }
+  }
+}
+.ui-field { min-width: 0; }
+body:has(.ui-dialog[open]) { overflow: hidden; }
+.ui-dialog {
+  color: t.$ink;
+  background: t.$surface;
+  width: min(480px, calc(100% - 32px));
+  margin: auto;
+  padding: clamp(20px, 4vw, 30px);
+  border: 0;
+  border-radius: calc(t.$radius + 4px);
+  box-shadow: 0 18px 65px #12264a33;
+  max-height: calc(100dvh - 44px);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  &::backdrop { background: rgb(16 32 59 / 45%); }
+  h2 { font-size: 23px; line-height: 1.25; }
+  form { margin-top: 15px; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+  p { max-width: none; margin: 0; font-size: 15px; color: t.$muted; }
+  p strong { color: t.$ink; }
+  .confirm {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    input { accent-color: t.$danger; flex: none; width: 18px; height: 18px; margin: 2px 0 0; }
+  }
+}
+.ui-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid t.$line;
+  padding-top: 20px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+  button { font-size: 14px; }
+}
+@media (max-width: 470px) {
+  .ui-dialog-actions { flex-direction: column; }
+}

@@ -1,0 +1,24 @@
+services:
+  database:
+    environment:
+      POSTGRES_DB: pas_demo
+    volumes: !override
+      - demo_data:/var/lib/postgresql/data
+  backend:
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-pas}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@database:5432/pas_demo
+      CORS_ORIGINS: http://localhost:15173,http://127.0.0.1:15173
+      JWT_SECRET: ${DEMO_JWT_SECRET:?Set a separate DEMO_JWT_SECRET}
+    volumes: !override
+      - demo_photos:/srv/photos
+    ports: !override
+      - "127.0.0.1:18003:8000"
+  frontend:
+    build:
+      args:
+        VITE_API_URL: http://localhost:18003
+    ports: !override
+      - "127.0.0.1:15173:5173"
+volumes:
+  demo_data:
+  demo_photos:
